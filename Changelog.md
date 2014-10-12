@@ -6,7 +6,7 @@
 * Dropped compatibility with old named methods (`read`, `update_entry` and `headers`).
 
 #### Upgrading instructions
-Some backwards incompatible has been made:
+Some backwards incompatible changes has been made:
 - Instead of `parse($filepath)` call now `parseFile($filepath)`
 - Instead of `write($filepath)` call now `writeFile($filepath)`
 - `updateEntry()` accepts a new argument `$createNew` which allows creating a new entry if msgid not found. Default `false`.
