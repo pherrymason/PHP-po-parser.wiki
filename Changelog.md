@@ -1,7 +1,12 @@
-###v3.2.0
+###v4.0
 * new methods `parseString()` and `parseFile()` replace the old `parse()``
 * new method `writeFile()` replaces the old `write()`.
 * new method `compile()` which takes all parsed entries and coverts back to a PO formatted string.
+
+#### Upgrading instructions
+Some backwards incompatible has been made:
+- Instead of `parse($filepath)` call now `parseFile($filepath)`
+- Instead of `write($filepath)` call now `writeFile($filepath)`
 
 ###v3.1.0
 * Adds support for `#| comments` #19 (thanks @Cellard)).
