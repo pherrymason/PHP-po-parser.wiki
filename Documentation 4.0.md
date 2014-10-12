@@ -83,7 +83,7 @@ You're expected to pass headers like this:
       );
 
 
-**updateEntry($msgid, $msgstr=null, $tcomment=array(), $ccomment=array(), $flags=array())**  
+**updateEntry($msgid, $msgstr=null, $tcomment=array(), $ccomment=array(), $flags=array(), $createNew=false)**  
 This method allows you to modify an existing entry, specifying new value for `msgstr` (`$msgstr`), translator comments (`$tcomment`), code comments (`$ccomment`) and set any flags (`$flags`).
 
 Parameters:
@@ -92,7 +92,7 @@ Parameters:
 - `tcomment` String/Array. New translator comment. When passing an array, output will be stored as multi-line.
 - `ccomment` String/Array. New code comment. When passing an array, output will be stored as multi-line.
 - `flags` Array. An array containing each flags desired to be placed. Example: `array('fuzzy','php-format')`
-
+- `createNew` Bool. Controls if a new entry should be created when msgid is not found in internal list. Default `false`.
 
 # Writing
 `PoParser` allows writing back to a PO file.
