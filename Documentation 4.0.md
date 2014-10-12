@@ -54,8 +54,8 @@ Will be indexed as (note the ',' that join the multilined msgid):
     )
 
 Please note that headers are not included in this returned array.  
-The class stores a copy of this parsed array.
-
+The class stores a copy of this parsed array.  
+**Any errors found in the parser process will throw an `Exception`.**
 
 **getHeaders()**  
 Once data has been parsed, you can call this method to get the header section of the `PO Content data`.
@@ -95,10 +95,13 @@ Parameters:
 - `createNew` Bool. Controls if a new entry should be created when msgid is not found in internal list. Default `false`.
 
 # Writing
-`PoParser` allows writing back to a PO file.
+`PoParser` allows writing back to a PO file.  
+
 
 **writeFile($filepath)**
-Just as it says, pass it a filepath and it will save the internal entries previously parsed and modified into a file.
+Just as it says, pass it a filepath and it will save the internal entries previously parsed and modified into a file.  
+Throws an `Exception` if an error occurs.
 
 **compile()**
-This method compiles all entries into a valid PO format string so you can do it with it what you need.
+This method compiles all entries into a valid PO format string so you can do it with it what you need.  
+Returns `String`.
