@@ -3,6 +3,7 @@
 * new method `writeFile()` replaces the old `write()`.
 * new method `compile()` which takes all parsed entries and coverts back to a PO formatted string.
 * `updateEntry()` allows now create new entries by passing true to `$createNew` argument.
+* Dropped compatibility with old named methods (`read`, `update_entry` and `headers`).
 
 #### Upgrading instructions
 Some backwards incompatible has been made:
