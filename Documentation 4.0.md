@@ -25,8 +25,13 @@ Any of these methods return an array of entries with the following structure:
 - `flags`: Array. List of entry flags
 - `previous`: Array. Contains previous unstranslated strings in a sub array with `msgid` and `msgstr`.
 
-This array is indexed using the `msgid`.  
-Please note that some entries can have multi-lined `msgid`, in this case the key used to index that entry will be `implode(',', <msgid>)`. Example:
+This array is indexed using the `msgid`. 
+Please note that headers are not included in this returned array.  
+The class stores a copy of this parsed array.  
+**Any errors found in the parser process will throw an `Exception`.** 
+
+###Multiline entries
+Some entries can have multi-lined `msgid`, in this case the key used to index that entry will be `implode('<##EOL##>', <msgid>)`. Example:
 
 A po file containing:  
 
@@ -37,10 +42,10 @@ A po file containing:
     "Atenció, per finalitzar el procés has de iniciar sessió amb el teu usuari "
     "t'autentifiquis finalitzarem el procés."
 
-Will be indexed as (note the ',' that join the multilined msgid):
+Will be indexed as (note the '<##EOL##>' that join the multilined msgid):
 
     array(
-        ",Atención, para finalizar el proceso debes iniciar sesión con tu usuario ,te autentifiques te redirigiremos al paso final." => array(
+        "<##EOL##>Atención, para finalizar el proceso debes iniciar sesión con tu usuario <##EOL##>te autentifiques te redirigiremos al paso final." => array(
              'msgid'=> array(
                  "",
                  "Atención, para finalizar el proceso debes iniciar sesión con tu usuario ",
@@ -53,9 +58,36 @@ Will be indexed as (note the ',' that join the multilined msgid):
         )
     )
 
-Please note that headers are not included in this returned array.  
-The class stores a copy of this parsed array.  
-**Any errors found in the parser process will throw an `Exception`.**
+###Context entries
+It's possible a `PO data` contains entries with a context specifier. 
+
+> The context serves to disambiguate messages with the same untranslated-string. It is possible to have several entries with the same untranslated-string in a PO file, provided that they each have a different context. Note that an empty context string and an absent msgctxt line do not mean the same thing.
+
+As `PoParser` indexes entries by its `msgid`, when detecting a context this is prepended to this index to avoid overwriting previous elements in the array. Example:
+
+    msgctxt "File"
+    msgid "Open"
+    msgstr "Abrir"
+
+    msgctxt "Issue"
+    msgid "Open"
+    msgstr "Nuevo"
+
+This will be converted to:
+
+    array(
+        "File<##EOC##>Open" => array(
+             'msgid'=> array("Open"),
+             'msgctxt'=>'File',
+             'msgstr'=> array("Abrir")
+        ),
+        "Issue<##EOC##>Open" => array(
+             'msgid'=> array("Open"),
+             'msgctxt'=>'Issue',
+             'msgstr'=> array("Nuevo")
+        ),
+    )
+
 
 **getHeaders()**  
 Once data has been parsed, you can call this method to get the header section of the `PO Content data`.
