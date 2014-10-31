@@ -1,3 +1,6 @@
+###v4.1.1
+* Fixes with multi-flag entries (thanks to @gnouet).
+
 ###v4.1
 * Constructor now accepts options to define separator used in multiline msgid entries.
 * New method `getOptions()`.
