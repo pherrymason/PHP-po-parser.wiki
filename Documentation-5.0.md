@@ -24,7 +24,9 @@ $catalog = $parser->parse();
 `parse()` method returns a `Catalog`, which contains the list of entries found in your PO data source.  
 Previous examples can be replaced by just a call to the helper method `parseFile()`:
 
-`$catalog = Sepia\PoParser\Parser::parseFile('./translations.po');`
+```
+$catalog = Sepia\PoParser\Parser::parseFile('./translations.po');
+```
 
 These are the two helper methods that `Parser` class offers:
 - `parseString($string)`: Parses PO data stored in a string.
