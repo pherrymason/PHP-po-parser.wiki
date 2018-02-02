@@ -30,7 +30,7 @@ Please note that headers are not included in this returned array.
 The class stores a copy of this parsed array.  
 **Any errors found in the parser process will throw an `Exception`.** 
 
-###Multiline entries
+### Multiline entries
 Some entries can have multi-lined `msgid`, in this case the key used to index that entry will be `implode('<##EOL##>', <msgid>)`. Example:
 
 A po file containing:  
