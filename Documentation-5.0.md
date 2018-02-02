@@ -35,7 +35,25 @@ These are the two helper methods that `Parser` class offers:
 Reading Parsed Data
 ===================
 `Sepia\PoParser\Parser::parse()` returns a `Catalog` object containing all entries found in your PO data source.  
-This `Catalog` contains following methods to read and write its content:
+This `Catalog` contains following methods to read its content:
 
 - `getEntries()`: Returns full content of the Catalog. Returns an array of `Entry`'s. 
 - `getEntry($msgId, $msgCtxt)`: Tries to find an entry by its msgid and (if supplied) its msgctxt. Returns a single `Entry`, or `null` if entry was not found.
+
+Entries inside the catalog can be identified by its msgid (message id) and its msgctxt (message context).  
+> If these concepts look new to you, please read some documentation about PO files for more details.
+
+These two methods return `Entry` objects, which are representations of every entry found in the PO data.  
+
+This Entry object contains the following properties which can be accessed by a series of intuitive `getters` and `setters`:
+- $msgId: string
+- $msgStr: string
+- $msgIdPlural: string
+- $msgStrPlurals: string[]
+- $msgCtxt: string|null
+- $previousEntry: Entry|null
+- $obsolete: bool
+- $flags: string[]
+- $translatorComments: string[]
+- $developerComments: string[]
+- $reference: string[]
