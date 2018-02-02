@@ -38,7 +38,7 @@ Reading Parsed Data
 This `Catalog` contains following methods to read its content:
 
 - `getEntries()`: Returns full content of the Catalog. Returns an array of `Entry`'s. 
-- `getEntry($msgId, $msgCtxt)`: Tries to find an entry by its msgid and (if supplied) its msgctxt. Returns a single `Entry`, or `null` if entry was not found.
+- `getEntry($msgId, $msgCtxt)`: Tries to find an entry by its msgid and (if supplied) its msgctxt. If the Entry has a context defined, you must supply it. Returns a single `Entry`, or `null` if entry was not found.
 
 Entries inside the catalog can be identified by its msgid (message id) and its msgctxt (message context).  
 > If these concepts look new to you, please read some documentation about PO files for more details.
@@ -46,14 +46,58 @@ Entries inside the catalog can be identified by its msgid (message id) and its m
 These two methods return `Entry` objects, which are representations of every entry found in the PO data.  
 
 This Entry object contains the following properties which can be accessed by a series of intuitive `getters` and `setters`:
-- $msgId: string
-- $msgStr: string
-- $msgIdPlural: string
-- $msgStrPlurals: string[]
-- $msgCtxt: string|null
-- $previousEntry: Entry|null
-- $obsolete: bool
-- $flags: string[]
-- $translatorComments: string[]
-- $developerComments: string[]
-- $reference: string[]
+- `getMsgId(): string`
+- `getMsgStr(): string`
+- `getMsgIdPlural(): array[]`
+- `getMsgStrPlurals(): string[]`
+- `getMsgCtxt(): string[]`
+- `getPreviousEntry(): ?Entry`
+- `getFlags(): string[]`
+- `getTranslatorComments(): string[]`
+- `getDeveloperComments(): string[]`
+- `getReference(): string[]`
+- `isObsolete(): bool`
+- `isFuzzy(): bool`
+- `isPlural(): bool`
+
+Modifying Catalog
+=================
+`Entry` object offers setters to modify each property available:
+- `setMsgId($msgId)`
+- `setMsgStr($msgStr)`
+- `setMsgIdPlural($msgIdPlural)`
+- `setMsgStrPlurals($msgStrPlurals)`
+- `setMsgCtxt($msgCtxt)`
+- `setPreviousEntry($previousEntry)`
+- `setObsolete($obsolete)`
+- `setFlags($flags)`
+- `setTranslatorComments($translatorComments)`
+- `setDeveloperComments($developerComments)`
+- `setReference($reference)`
+
+`Catalog` also contains a method to add new entries:
+
+```
+$catalog->addEntry(new Entry('welcome.user', 'Welcome %user%!'));
+```
+
+As expected, there is also a method to remove an entry:
+
+```
+$msgid = 'welcome.user';
+$catalog->removeEntry($msgid);
+```
+
+If the Entry has a context defined, you must supply it:
+
+```
+$msgid = 'welcome.user';
+$msgctxt = 'register.welcome';
+$catalog->removeEntry($msgid, $msgctxt);
+```
+
+Dumping Catalog
+===============
+Use `PoCompiler` class to convert a `Catalog` back to a string ready to be dumped into a file or wherever you need:
+
+```
