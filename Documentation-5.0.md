@@ -16,4 +16,9 @@ $fileHandler = new FileSystem('./translations/en.po');
 $parser = new Parser($fileHandler);
 ```
 
+Once you've instantiated a `Parser` object, you can just call `parse()` method to parse your PO data:
+```
+$catalog = $parser->parse();
+```
 
+`parse()` method returns a `Catalog`, which contains the list of entries found in your PO data source.
