@@ -31,3 +31,11 @@ $catalog = Sepia\PoParser\Parser::parseFile('./translations.po');
 These are the two helper methods that `Parser` class offers:
 - `parseString($string)`: Parses PO data stored in a string.
 - `parseFile($filePath)`: Parses PO data stored in a file located in the file system.
+
+Reading Parsed Data
+===================
+`Sepia\PoParser\Parser::parse()` returns a `Catalog` object containing all entries found in your PO data source.  
+This `Catalog` contains following methods to read and write its content:
+
+- `getEntries()`: Returns full content of the Catalog. Returns an array of `Entry`'s. 
+- `getEntry($msgId, $msgCtxt)`: Tries to find an entry by its msgid and (if supplied) its msgctxt. Returns a single `Entry`, or `null` if entry was not found.
