@@ -1,2 +1,19 @@
-Using PoParser
-=================
+Parsing
+=======
+`Sepia\PoParser\Parser` is the service you need to use to parse PO data.  
+It requires a `SourceHandler` implementation in order to read data from a source. This library includes two `SourceHandler` implementations:
+
+- `Sepia\PoParser\SourceHandler\FileSystem`: To read from the file system.
+- `Sepia\PoParser\SourceHandler\StringSource`: To read from a string.
+
+Feel free to implement your own `SourceHandler` if those two doesn't fit you.
+
+```
+use Sepia\PoParser\SourceHandler\FileSystem;
+use Sepia\PoParser\Parser;
+
+$fileHandler = new FileSystem('./translations/en.po');
+$parser = new Parser($fileHandler);
+```
+
+
