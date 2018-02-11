@@ -39,6 +39,8 @@ This `Catalog` contains following methods to read its content:
 
 - `getEntries()`: Returns full content of the Catalog. Returns an array of `Entry`'s. 
 - `getEntry($msgId, $msgCtxt)`: Tries to find an entry by its msgid and (if supplied) its msgctxt. If the Entry has a context defined, you must supply it. Returns a single `Entry`, or `null` if entry was not found.
+- `getHeader()`: Returns a `Header` object containing all parsed headers.
+- `getHeaders()`: Returns a string[] containing all parsed headers.
 
 Entries inside the catalog can be identified by its msgid (message id) and its msgctxt (message context).  
 > If these concepts look new to you, please read some documentation about PO files for more details.
